@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream Plus Settings</title>
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Stream Plus</h1>
+        <p class="muted">Auto-skip and sleep timer for Plex · <span id="version"></span></p>
+      </div>
+      <span class="saved" id="saved" aria-live="polite"></span>
+    </header>
+
+    <section class="card stats" id="statsCard">
+      <div><b id="sIntro">0</b><span>intros</span></div>
+      <div><b id="sCredits">0</b><span>credits</span></div>
+      <div><b id="sNext">0</b><span>next episodes</span></div>
+      <div><b id="sSaved">0m</b><span>time saved</span></div>
+      <button class="link" id="resetStats">Reset</button>
+    </section>
+
+    <h2>Auto-skip</h2>
+    <section class="card list">
+      <label class="item"><div><b>Auto-skip enabled</b><span>Master switch. Also on the popup and Alt+Shift+S.</span></div><span class="switch"><input type="checkbox" data-k="enabled"><span></span></span></label>
+      <label class="item"><div><b>Skip intros &amp; recaps</b><span>Default for shows without their own rule.</span></div><span class="switch"><input type="checkbox" data-k="skipIntro"><span></span></span></label>
+      <label class="item"><div><b>Skip credits</b><span>Default for shows without their own rule.</span></div><span class="switch"><input type="checkbox" data-k="skipCredits"><span></span></span></label>
+      <label class="item"><div><b>Play next episode right away</b><span>Clicks Plex's “Play Next” instead of waiting for the countdown.</span></div><span class="switch"><input type="checkbox" data-k="autoNext"><span></span></span></label>
+      <label class="item"><div><b>Answer “Are you still watching?”</b><span>Keeps playback going. A running sleep timer still stops it.</span></div><span class="switch"><input type="checkbox" data-k="stillWatching"><span></span></span></label>
+      <label class="item"><div><b>Delay before skipping</b><span>Gives you a moment to see the button first.</span></div>
+        <select data-k="skipDelayMs" data-num>
+          <option value="0">Instant</option><option value="600">0.6 s</option><option value="1500">1.5 s</option><option value="3000">3 s</option><option value="5000">5 s</option>
+        </select></label>
+      <label class="item"><div><b>Show skip notifications</b><span>Small toast in the corner when something is skipped.</span></div><span class="switch"><input type="checkbox" data-k="showToasts"><span></span></span></label>
+    </section>
+
+    <h2>Sleep timer</h2>
+    <section class="card list">
+      <label class="item"><div><b>Only count down while playing</b><span>Pausing the video pauses the timer.</span></div><span class="switch"><input type="checkbox" data-k="timerCountWhilePlaying"><span></span></span></label>
+      <label class="item"><div><b>When the timer ends</b><span>What happens to playback.</span></div>
+        <select data-k="timerEndAction"><option value="pause">Pause</option><option value="mute">Mute</option></select></label>
+      <label class="item"><div><b>Fade volume out</b><span>Gradually lowers volume before the end. Volume is restored afterwards.</span></div>
+        <select data-k="timerFadeSec" data-num>
+          <option value="0">Off</option><option value="15">15 s</option><option value="45">45 s</option><option value="90">90 s</option><option value="180">3 min</option>
+        </select></label>
+      <label class="item"><div><b>Dim the screen</b><span>Fades to black at the end. Click to dismiss.</span></div><span class="switch"><input type="checkbox" data-k="timerDim"><span></span></span></label>
+      <label class="item"><div><b>Soft chime</b><span>Plays a quiet tone when the timer ends.</span></div><span class="switch"><input type="checkbox" data-k="timerChime"><span></span></span></label>
+      <label class="item"><div><b>On-screen timer</b><span>Draggable pill over the video while a timer runs.</span></div>
+        <select data-k="hudMode"><option value="timer">Show</option><option value="never">Hide</option></select></label>
+    </section>
+
+    <h2>Playback</h2>
+    <section class="card list">
+      <label class="item"><div><b>Keep screen awake</b><span>Stops the display sleeping while a video plays.</span></div><span class="switch"><input type="checkbox" data-k="wakeLock"><span></span></span></label>
+      <label class="item"><div><b>Remember playback speed</b><span>Re-applies the last speed you picked to the next video.</span></div><span class="switch"><input type="checkbox" data-k="rememberSpeed"><span></span></span></label>
+    </section>
+
+    <h2>Show rules</h2>
+    <section class="card">
+      <p class="muted small">Set from the popup while a show plays. “Auto” follows the defaults above.</p>
+      <input type="text" id="ruleFilter" placeholder="Search shows…" aria-label="Search shows">
+      <div id="rules" class="rules"></div>
+    </section>
+
+    <h2>Plex servers</h2>
+    <section class="card">
+      <p class="muted small">app.plex.tv and *.plex.direct work out of the box. For a self-hosted server (e.g. http://192.168.1.10:32400/web), open it and click “Enable on this server” in the popup.</p>
+      <div id="servers" class="servers"></div>
+    </section>
+
+    <h2>Backup</h2>
+    <section class="card row">
+      <button class="btn" id="export">Export settings</button>
+      <label class="btn">Import settings<input type="file" id="import" accept="application/json" hidden></label>
+      <button class="btn danger" id="reset">Reset to defaults</button>
+    </section>
+
+    <p class="muted small foot">Shortcuts: Alt+Shift+S toggles auto-skip · Alt+Shift+T adds 15 minutes. Change them at <code>opera://extensions/shortcuts</code> or <code>chrome://extensions/shortcuts</code>.<br>No accounts, no tracking — everything stays in your browser.</p>
+  </div>
+  <script src="../lib/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
