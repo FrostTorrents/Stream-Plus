@@ -1,161 +1,63 @@
-# 📦 Stream Plus
+# Stream Plus
 
-Smart sleep timer + intro or credits skipper for Plex Web. Minimal overlay, per-show rules, and a safe skipper that only clicks when it’s clearly an intro, recap, opening, credits, or outro. No accounts, no telemetry.
+Auto-skip intros, recaps and credits on Plex Web, with per-show rules and a sleep timer that fades you out.
+No accounts, no tracking — everything stays in your browser.
 
----
+## Features
 
-## ✨ Why Stream Plus
-- 🎯 Per-series control so it skips only when you want
-- ⏱️ Timer pauses with playback and resumes on play
-- ➕ Additive presets for fast stacking
-- 🌙 Optional fade-to-sleep volume ramp
+- **Auto-skip** — clicks Plex's own *Skip Intro*, *Skip Credits* and *Play Next* buttons the moment they appear (with a short, adjustable delay). It matches the whole button label, so it never touches the ±10 s transport buttons, menus or settings.
+- **Per-show rules** — in the popup, set each of Intro / Credits / Next to *Auto* (follow your defaults), *On* or *Off* for the show that's playing. Manage every rule from Settings.
+- **"Are you still watching?"** — answered automatically (optional).
+- **Sleep timer**
+  - by time (15m – 12h) or by **episodes** ("stop after this one", "after 3 episodes")
+  - only counts down while the video plays (optional)
+  - fades the volume out, then pauses or mutes, and puts the volume back for next time
+  - optional screen dim and soft chime
+  - draggable on-screen pill with +5 / +15 / pause / cancel; also works in fullscreen
+  - minutes left on the toolbar badge
+- **Stats** — how many intros/credits were skipped and roughly how much time it saved you.
+- **Self-hosted servers** — app.plex.tv and `*.plex.direct` work out of the box. On your own server (e.g. `http://192.168.1.10:32400/web`) click **Enable on this server** in the popup.
+- **Keyboard shortcuts** — `Alt+Shift+S` toggles auto-skip, `Alt+Shift+T` adds 15 minutes.
+- **Extras** — keep the screen awake while playing, remember playback speed.
+- **Backup** — export/import settings and show rules as JSON.
 
----
+## Install (Opera / Opera GX / Chrome / Edge / Brave)
 
-## 🧩 Features
-- 🎛️ **Per-Show Rules chip**
-  - 🎬 Skip intro
-  - 🎞️ Skip credits
-  - 🔉 Lower volume (optional)
-  - 💾 Rules saved per series
+1. Download or clone this repo.
+2. Open the extensions page: `opera://extensions` (Opera, Opera GX) or `chrome://extensions` (Chrome, Edge, Brave).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and pick the **`extension`** folder.
+5. Pin Stream Plus and open Plex.
 
-- 🛡️ **Safer skipper**
-  - ✅ Clicks only if overlay text matches Intro, Recap, Opening, Credits, or Outro and the series rule is on
-  - 🔒 When a rule is off, the skip button is locked (`pointer-events: none`)
-  - ⏭️ Transport controls ignored to prevent accidental 10s jumps
-  - 🗂️ Better series title resolution with cached fallback
+To update: replace the folder contents, then press the reload ↻ button on the extension card and refresh Plex.
 
-- 🪟 **Floating timer overlay**
-  - 🧲 Tiny draggable bar, ~200×33
-  - ➖ −10m   ➕ +10m   ✖ Cancel
-  - 🖱️ Shift + wheel adjusts opacity
-  - ⌚ Presets 15, 30, 60 are additive
+Upgrading from v5 is automatic: your defaults and per-show rules are migrated on first run.
 
-- 🌗 **Fade to Sleep**
-  - 🔊 Lowers volume ~5% every 30s during final minutes
-  - ⏸️ Auto-pauses when the main timer is paused
+## Tips
 
-- 🧱 **Episode Guard**
-  - 🛑 Auto-stop after N consecutive episodes
-  - 🔁 Counter resets after 10 minutes idle
+- If Plex's own **Automatically skip intros** setting is on, Plex skips regardless of your rules. Turn it off in Plex if you want per-show control.
+- If the popup says *Stream Plus isn't running in this tab yet*, reload the Plex tab (happens right after installing or updating).
 
-- 🧠 **Binge Suggestions** *(Planned)*
-  - 💡 Suggests Episode Guard values and quick continue picks
+## Project layout
 
----
+```
+extension/
+  manifest.json        MV3 manifest
+  background.js        service worker: migration, self-hosted servers, shortcuts, badge
+  lib/settings.js      single source of truth for settings, rules, stats
+  content/core.js      Plex page detection (buttons, video, now playing)
+  content/hud.js       on-screen timer pill, toasts, dim layer (shadow DOM)
+  content/main.js      skipper, sleep timer, playback extras, popup bridge
+  popup/               toolbar popup
+  options/             settings page
+firefox/               legacy v5 Firefox build (unmaintained)
+```
 
-## 🧪 Compatibility
-- 🖥️ Plex Web
-- 🧭 Chromium-based browsers: Chrome, Edge, Brave, Opera
-- 🦊 Firefox (legacy outdated compared to chrome version) (temporary install supported)
+## Privacy
 
----
+Stream Plus has no servers and sends nothing anywhere. Settings live in `chrome.storage` in your browser profile.
+It only runs on Plex pages, plus any self-hosted server you explicitly enable.
 
-## 🔐 Permissions
-- ⚙️ `activeTab`, `scripting`, `storage`
-- 💾 Used for overlay injection, skipper logic, and saving settings
-- 🏠 All data stays local in your browser
+## License
 
----
-
-## 📥 Install
-
-### 🧭 Chrome / Edge / Brave / Opera
-
-1. ⬇️ Download the release zip or clone the repo
-2. 🔧 Open `chrome://extensions`
-3. 🧰 Enable **Developer mode**
-4. 📂 Click **Load unpacked** and select the project folder
-5. 🎞️ Open Plex Web
-6. 📌 Pin **Stream Plus** from your extensions
-
-### 🦊 Firefox (Temporary)
-
-1. ⬇️ Download the ZIP and extract it
-2. 🔧 Visit `about:debugging#/runtime/this-firefox`
-3. 📂 Click **Load Temporary Add-on**
-4. 🧩 Select `manifest.json` from the extracted folder
-5. 🎞️ Open Plex Web and the extension will activate
-
-> ⚠ Firefox unloads temporary extensions on browser restart — re-load it as needed
-
----
-
-## ♻️ Update
-
-- ⬆️ Pull or download the new release into the same folder
-- 🔄 Visit `chrome://extensions` or `about:debugging#/runtime/this-firefox`
-- 🔁 Reload the extension and refresh Plex
-
----
-
-## 🚀 Quick start
-
-1. ▶️ Start an episode or movie in Plex Web
-2. ⏱️ Open the popup and pick a preset or set a custom time
-3. 🎛️ Use the **Rules** chip to set **Skip intro** or **Skip credits** for that series
-4. 🌗 Optional: enable **Fade to Sleep** or **Episode Guard** in **Beta**
-
----
-
-## 📝 Notes on naming
-
-- 🏷️ The project name is **Stream Plus** in code and docs
-- 📦 The extension manifest name is **Stream Plus** starting with the next packaged build
-
----
-
-## 💡 Tips
-
-- ⚠️ If Plex has **Automatically skip intros** enabled, Plex may still jump the playhead  
-  👉 Disable that in Plex settings or leave our overlay lock on for shows where you do not want skips
-- 🧼 Unknown skip buttons are ignored unless a matching rule is on
-- 🦊 On Firefox, the native **Skip Intro** button may become unclickable if auto-skip is disabled — a known issue
-
----
-
-## 🛠️ Troubleshooting
-
-- 🕶️ **Timer not visible**
-  - ✅ Ensure the extension is loaded and the Plex tab is active
-  - 🔃 Refresh the Plex page
-
-- ⏩ **Skips happen when rules are off**
-  - 🔍 Check Plex setting **Automatically skip intros**
-  - 🔒 Keep **overlay lock** on for that show
-
-- 📌 **Rules don’t stick**
-  - 🍪 Ensure the browser isn’t clearing site data on close
-  - 🔐 Confirm storage is allowed in your profile
-
-- 🖱️ **Manual skip button not working in Firefox**
-  - ❌ This may happen when auto-skip is off — it’s a known limitation in current builds
-
----
-
-## 🗺️ Roadmap
-
-- 🏷️ Manifest rename already planned and safe
-- 📤 Export or import settings
-- ⏳ Optional tiny countdown in the Plex control bar
-- 🦊 Firefox build
-
----
-
-## 🔏 Privacy
-
-- 🚫 No accounts, no analytics, no remote servers
-- 💽 All settings and rules live in `chrome.storage` on your machine
-
----
-
-## 🤝 Contributing
-
-- 🐛 Open issues for bugs or ideas
-- 🔧 PRs welcome — keep code small, readable, and safe by default
-
----
-
-## 📄 License
-
-- 📝 MIT
+MIT

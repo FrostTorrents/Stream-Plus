@@ -1,0 +1,36 @@
+body { width: 340px; padding: 0 0 4px; }
+.top {
+  display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.master { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.master.off #masterText { color: var(--muted); }
+main { display: flex; flex-direction: column; gap: 10px; padding: 0 12px; }
+
+.state { text-align: center; padding: 22px 16px; }
+.state p { margin: 8px 0 14px; color: var(--muted); }
+.empty-icon {
+  width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-2); font-size: 16px;
+}
+
+.title { font-size: 16px; font-weight: 700; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { font-size: 12px; min-height: 1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rules { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.rule { display: flex; align-items: center; justify-content: space-between; }
+.rule .state-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-left: 6px; vertical-align: middle; }
+.hint { font-size: 11px; margin: 10px 0 0; }
+.now-actions { display: flex; gap: 6px; margin-top: 10px; }
+.now-actions .btn { flex: 1; }
+
+.row-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .btn { padding: 6px 10px; }
+.custom { display: inline-flex; gap: 4px; }
+.custom input { width: 64px; }
+.countdown { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 10px; }
+.countdown span { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 6px; font-size: 12px; }
+.link { border: 0; background: none; color: var(--accent-2); font-weight: 600; padding: 0; }
+.link:hover { text-decoration: underline; }

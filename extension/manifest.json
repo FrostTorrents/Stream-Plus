@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Stream Plus",
+  "version": "6.0.0",
+  "description": "Auto-skip intros, recaps and credits on Plex, per-show rules, and a sleep timer that fades you out.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["https://app.plex.tv/*", "https://*.plex.direct/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Stream Plus",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.plex.tv/*", "https://*.plex.direct/*"],
+      "js": ["lib/settings.js", "content/core.js", "content/hud.js", "content/main.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "commands": {
+    "toggle-autoskip": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Turn auto-skip on or off"
+    },
+    "timer-add-15": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Add 15 minutes to the sleep timer"
+    },
+    "timer-cancel": {
+      "description": "Cancel the sleep timer"
+    }
+  }
+}

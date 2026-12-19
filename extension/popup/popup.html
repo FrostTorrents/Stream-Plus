@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream Plus</title>
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="" width="22" height="22">
+      <strong>Stream Plus</strong>
+    </div>
+    <label class="master" title="Turn all auto-skipping on or off (Alt+Shift+S)">
+      <span id="masterText">Auto-skip</span>
+      <span class="switch"><input type="checkbox" id="master"><span></span></span>
+    </label>
+  </header>
+
+  <main>
+    <!-- Not on a Plex player -->
+    <section id="idle" class="card state" hidden>
+      <div class="empty-icon" aria-hidden="true">▶</div>
+      <p id="idleText">Start something in Plex and the controls will show up here.</p>
+      <button id="enableHere" class="btn primary" hidden>Enable on this server</button>
+      <button id="openPlex" class="btn" hidden>Open Plex</button>
+    </section>
+
+    <!-- Now playing + per-show rules -->
+    <section id="show" class="card" hidden>
+      <div class="label">Now playing</div>
+      <div class="title" id="showTitle">—</div>
+      <div class="sub muted" id="showSub"></div>
+      <div class="rules">
+        <div class="rule" data-kind="intro">
+          <span>Skip intro</span>
+          <div class="seg" role="group" aria-label="Skip intro for this show">
+            <button data-v="default">Auto</button><button data-v="on">On</button><button data-v="off">Off</button>
+          </div>
+        </div>
+        <div class="rule" data-kind="credits">
+          <span>Skip credits</span>
+          <div class="seg" role="group" aria-label="Skip credits for this show">
+            <button data-v="default">Auto</button><button data-v="on">On</button><button data-v="off">Off</button>
+          </div>
+        </div>
+        <div class="rule" data-kind="next">
+          <span>Play next</span>
+          <div class="seg" role="group" aria-label="Auto play next episode for this show">
+            <button data-v="default">Auto</button><button data-v="on">On</button><button data-v="off">Off</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint muted" id="ruleHint">“Auto” follows your defaults in Settings.</p>
+      <div class="now-actions" id="nowActions" hidden></div>
+    </section>
+
+    <!-- Sleep timer -->
+    <section id="timer" class="card" hidden>
+      <div class="row-between">
+        <div class="label">Sleep timer</div>
+        <div class="seg" role="group" aria-label="Timer type" id="timerMode">
+          <button data-v="time" aria-pressed="true">Time</button><button data-v="episodes">Episodes</button>
+        </div>
+      </div>
+
+      <div id="timerRunning" hidden>
+        <div class="countdown"><span id="tLeft">--:--</span><small id="tSub" class="muted"></small></div>
+        <div class="chips">
+          <button class="btn" data-add="5">+5m</button>
+          <button class="btn" data-add="15">+15m</button>
+          <button class="btn" id="tPause">Pause</button>
+          <button class="btn danger" id="tCancel">Cancel</button>
+        </div>
+      </div>
+
+      <div id="timerSetup">
+        <div class="chips" id="timePresets">
+          <button class="btn" data-min="15">15m</button>
+          <button class="btn" data-min="30">30m</button>
+          <button class="btn" data-min="45">45m</button>
+          <button class="btn" data-min="60">1h</button>
+          <button class="btn" data-min="90">1.5h</button>
+          <span class="custom"><input type="number" id="customMin" min="1" max="720" aria-label="Custom minutes"><button class="btn primary" id="customGo">Start</button></span>
+        </div>
+        <div class="chips" id="epPresets" hidden>
+          <button class="btn" data-ep="1">This episode</button>
+          <button class="btn" data-ep="2">2</button>
+          <button class="btn" data-ep="3">3</button>
+          <button class="btn" data-ep="4">4</button>
+          <button class="btn" data-ep="6">6</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="stats" class="muted"></span>
+    <button id="openOptions" class="link">Settings</button>
+  </footer>
+
+  <script src="../lib/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
